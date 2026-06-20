@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itye.shorturl.mapper.ShortLinkMapper">
+
+    <insert id="insert" parameterType="ShortLink" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO short_link (code, original_url, expires_at)
+        VALUES (#{code}, #{originalUrl}, #{expiresAt})
+    </insert>
+
+    <select id="findByCode" resultType="ShortLink">
+        SELECT id,
+               code,
+               original_url,
+               created_at,
+               expires_at,
+               visit_count,
+               enabled
+        FROM short_link
+        WHERE code = #{code}
+        LIMIT 1
+    </select>
+
+    <select id="findAllCodes" resultType="string">
+        SELECT code
+        FROM short_link
+    </select>
+
+    <update id="incrementVisitCount">
+        UPDATE short_link
+        SET visit_count = visit_count + 1
+        WHERE code = #{code}
+    </update>
+
+</mapper>
